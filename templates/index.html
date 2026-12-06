@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Order Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand-mark">PJ</div>
+        <div>
+            <p class="eyebrow">PIZZA ORDER BUILDER</p>
+            <h1>Build your order</h1>
+        </div>
+    </header>
+
+    <main class="page-layout">
+        <section class="intro">
+            <p class="eyebrow">A STUDENT PROJECT PROTOTYPE</p>
+            <h2>Your favorites,<br><span>your way.</span></h2>
+            <p class="intro-copy">Choose one pizza, one drink, and one side. Your selections will appear in an order summary.</p>
+            <div class="note">This is a classroom prototype. It does not send orders to Papa Johns or process payments.</div>
+        </section>
+
+        <section class="order-panel">
+            <form method="POST" action="/">
+                <div class="section-heading">
+                    <span class="step">01</span>
+                    <div><h2>Choose your pizza</h2><p>Pick one option</p></div>
+                </div>
+                <div class="choice-grid">
+                    {% for name, price in menu.pizzas.items() %}
+                    <label class="choice">
+                        <input type="radio" name="pizza" value="{{ name }}" {% if loop.first %}checked{% endif %} required>
+                        <span class="choice-content">
+                            <span class="food-icon">🍕</span>
+                            <strong>{{ name }}</strong>
+                            <small>${{ "%.2f"|format(price) }}</small>
+                        </span>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <div class="section-heading">
+                    <span class="step">02</span>
+                    <div><h2>Choose your drink</h2><p>Pick one option</p></div>
+                </div>
+                <div class="choice-grid two">
+                    {% for name, price in menu.drinks.items() %}
+                    <label class="choice">
+                        <input type="radio" name="drink" value="{{ name }}" {% if loop.first %}checked{% endif %} required>
+                        <span class="choice-content">
+                            <span class="food-icon">🥤</span>
+                            <strong>{{ name }}</strong>
+                            <small>${{ "%.2f"|format(price) }}</small>
+                        </span>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                <div class="section-heading">
+                    <span class="step">03</span>
+                    <div><h2>Choose a side</h2><p>Pick one option</p></div>
+                </div>
+                <div class="choice-grid two">
+                    {% for name, price in menu.sides.items() %}
+                    <label class="choice">
+                        <input type="radio" name="side" value="{{ name }}" {% if loop.first %}checked{% endif %} required>
+                        <span class="choice-content">
+                            <span class="food-icon">{% if name == "Breadsticks" %}🥖{% else %}🧄{% endif %}</span>
+                            <strong>{{ name }}</strong>
+                            <small>${{ "%.2f"|format(price) }}</small>
+                        </span>
+                    </label>
+                    {% endfor %}
+                </div>
+
+                {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+                <button class="submit-button" type="submit">Create my order <span>→</span></button>
+            </form>
+
+            {% if order %}
+            <section class="receipt" aria-live="polite">
+                <div class="receipt-top">
+                    <div><p class="eyebrow">ORDER SUMMARY</p><h2>Looking good!</h2></div>
+                    <span class="check">✓</span>
+                </div>
+                <div class="receipt-line"><span>🍕 {{ order.pizza.name }} Pizza</span><strong>${{ "%.2f"|format(order.pizza.price) }}</strong></div>
+                <div class="receipt-line"><span>🥤 {{ order.drink.name }}</span><strong>${{ "%.2f"|format(order.drink.price) }}</strong></div>
+                <div class="receipt-line"><span>🥖 {{ order.side.name }}</span><strong>${{ "%.2f"|format(order.side.price) }}</strong></div>
+                <div class="receipt-total"><span>Estimated total</span><strong>${{ "%.2f"|format(order.total()) }}</strong></div>
+                <p class="receipt-note">Sample prices for the class project only. No order has been placed.</p>
+            </section>
+            {% endif %}
+        </section>
+    </main>
+    <footer>Created as an educational Python project · Not an official Papa Johns website</footer>
+</body>
+</html>
