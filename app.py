@@ -2,7 +2,6 @@ from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
-# Menu collections keep the available choices and prices in one place.
 MENU = {
     "pizzas": {
         "Cheese": 10.00,
